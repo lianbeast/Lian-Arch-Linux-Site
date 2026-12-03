@@ -66,8 +66,17 @@ function CopyButton({ value }) {
       clearTimeout(timer.current)
       timer.current = setTimeout(() => setCopied(false), 1600)
     } catch {
-      // Clipboard is unavailable over plain HTTP or when permission is denied.
-      // The command stays selectable by hand, so this is a deliberate no-op.
+      // Clipboard API is unavailable over plain HTTP or when permission is denied.
+      // Fall back to a prompt so the command is still copyable.
+      const chosen = prompt(
+        'Select and copy the command above, then press OK:',
+        value,
+      )
+      if (chosen !== null) {
+        setCopied(true)
+        clearTimeout(timer.current)
+        timer.current = setTimeout(() => setCopied(false), 1600)
+      }
     }
   }
 

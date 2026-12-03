@@ -22,7 +22,7 @@ const EVENTS = [
     text: 'An official guided installer lands. The hard way stays. The easier way is now there too.',
   },
   {
-    year: 'Today',
+    year: '2026',
     title: 'A community, not a product',
     text: 'Maintainers, packagers, wiki editors, IRC helpers. The work is paid in trust, not money.',
   },

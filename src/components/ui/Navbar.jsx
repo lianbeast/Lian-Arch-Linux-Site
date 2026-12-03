@@ -9,6 +9,7 @@ export default function Navbar({ active }) {
   const lastY = useRef(0)
   const ticking = useRef(false)
   const reduced = usePrefersReducedMotion()
+  const menuRef = useRef(null)
 
   /* Hide the bar scrolling down, bring it back scrolling up. */
   useEffect(() => {
@@ -35,6 +36,32 @@ export default function Navbar({ active }) {
     const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  /* Focus trap while the mobile menu is open: tab cycles between the first
+     and last focusable items so keyboard users cannot walk into content below. */
+  useEffect(() => {
+    if (!open) return
+    const menu = menuRef.current
+    if (!menu) return
+    const focusable = [...menu.querySelectorAll('button, a')].filter(
+      (el) => !el.disabled && el.tabIndex >= 0,
+    )
+    if (focusable.length < 2) return
+    const onTab = (e) => {
+      if (e.key !== 'Tab') return
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (e.shiftKey) {
+        if (document.activeElement === first) { e.preventDefault(); last.focus() }
+      } else {
+        if (document.activeElement === last) { e.preventDefault(); first.focus() }
+      }
+    }
+    // Move focus to the brand link so the user isn't staring at the toggle.
+    requestAnimationFrame(() => { focusable[0]?.focus() })
+    window.addEventListener('keydown', onTab)
+    return () => window.removeEventListener('keydown', onTab)
   }, [open])
 
   /* Crossing into the desktop breakpoint drops the mobile menu. */
@@ -71,7 +98,7 @@ export default function Navbar({ active }) {
           <span /><span /><span />
         </button>
 
-        <ul id="nav-menu" className={`nav-links${open ? ' open' : ''}`}>
+        <ul ref={menuRef} id="nav-menu" className={`nav-links${open ? ' open' : ''}`}>
           {NAV_LINKS.map((link) => (
             <li key={link.id}>
               <button

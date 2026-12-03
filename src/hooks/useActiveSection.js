@@ -23,7 +23,7 @@ export default function useActiveSection() {
       entries.forEach((entry) => {
         if (entry.isIntersecting) setActive(entry.target.id)
       })
-    }, { threshold: 0.4, rootMargin: '-20% 0px -60% 0px' })
+    }, { threshold: 0.4, rootMargin: '-10% 0px -50% 0px' })
 
     NAV_LINKS.forEach(({ id }) => {
       const el = document.getElementById(id)

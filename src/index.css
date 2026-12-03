@@ -237,6 +237,7 @@ button { font: inherit; color: inherit; }
 
 /* ===== NAV ===== */
 .nav {
+  --nav-height: 56px;
   position: sticky;
   top: 0;
   z-index: var(--z-nav);
@@ -391,7 +392,12 @@ button { font: inherit; color: inherit; }
      - `.hero` (900px) — carries the view timeline and an absolutely positioned
        backdrop. Adding containment there risks both for no gain, since a
        full-bleed section's width *is* the viewport width. */
-main { position: relative; z-index: var(--z-content); counter-reset: sec; }
+main {
+  position: relative;
+  z-index: var(--z-content);
+  counter-reset: sec;
+  scroll-margin-top: calc(var(--nav-height, 64px) + 8px);
+}
 
 .sec {
   max-width: var(--w);
@@ -1560,4 +1566,19 @@ main { position: relative; z-index: var(--z-content); counter-reset: sec; }
   .progress-bar {
     transition: none !important;
   }
+}
+
+/* ===== PRINT =====
+   Strip chrome and decorations for a clean page that actually reads as
+   documentation rather than a screenshot of a dark UI. Links keep their URLs
+   so anyone holding a paper copy can still follow them. */
+@media print {
+  *, *::before, *::after { background: transparent !important; color: #000 !important; box-shadow: none !important; text-shadow: none !important; }
+  body { font-size: 11pt; line-height: 1.4; }
+  .backdrop, .grain, .hud, .progress, .tweaks, .to-top, .boot, footer, nav { display: none !important; }
+  a[href]::after { content: " (" attr(href) ")"; font-size: 0.8em; opacity: 0.7; word-break: break-all; }
+  a[href^="#"]::after, a[href^="mailto:"]::after, a[href^="javascript:"]::after { content: ""; }
+  .hero-title em { color: #1793d1 !important; }
+  code, pre { font-family: monospace; }
+  @page { margin: 1.5cm 2cm; }
 }

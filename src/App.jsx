@@ -4,6 +4,7 @@ import Navbar from './components/ui/Navbar'
 import BackToTop from './components/ui/BackToTop'
 import Tweaks from './components/ui/Tweaks'
 import ScrollProgress from './components/ui/ScrollProgress'
+import LazySection from './components/ui/LazySection'
 import useReveal from './hooks/useReveal'
 import useActiveSection from './hooks/useActiveSection'
 
@@ -11,14 +12,28 @@ import SpecHero from './components/sections/SpecHero'
 import About from './components/sections/About'
 import History from './components/sections/History'
 import Features from './components/sections/Features'
-import Terminal from './components/sections/Terminal'
-import PackageSearch from './components/sections/PackageSearch'
 import Download from './components/sections/Download'
-import Architectures from './components/sections/Architectures'
 import UseCases from './components/sections/UseCases'
 import Faq from './components/sections/Faq'
 import Community from './components/sections/Community'
 import Footer from './components/sections/Footer'
+
+// Heavy sub-modules pulled only when scrolled into view.
+const LazyTerminal = LazySection({
+  id: 'terminal',
+  fallback: <div className="term reveal" aria-busy>Loading terminal…</div>,
+  loader: () => import('./components/sections/Terminal'),
+})
+const LazyPackageSearch = LazySection({
+  id: 'packages',
+  fallback: <div className="pkg-box reveal" aria-busy>Loading package search…</div>,
+  loader: () => import('./components/sections/PackageSearch'),
+})
+const LazyArchitectures = LazySection({
+  id: 'architectures',
+  fallback: <div className="plat reveal" aria-busy>Loading architectures…</div>,
+  loader: () => import('./components/sections/Architectures'),
+})
 
 /**
  * Composition only.
@@ -67,10 +82,10 @@ export default function App() {
         <ErrorBoundary><About /></ErrorBoundary>
         <ErrorBoundary><History /></ErrorBoundary>
         <ErrorBoundary><Features /></ErrorBoundary>
-        <ErrorBoundary><Terminal /></ErrorBoundary>
-        <ErrorBoundary><PackageSearch /></ErrorBoundary>
+        {LazyTerminal}
+        {LazyPackageSearch}
         <ErrorBoundary><Download /></ErrorBoundary>
-        <ErrorBoundary><Architectures /></ErrorBoundary>
+        {LazyArchitectures}
         <ErrorBoundary><UseCases /></ErrorBoundary>
         <ErrorBoundary><Faq /></ErrorBoundary>
         <ErrorBoundary><Community /></ErrorBoundary>

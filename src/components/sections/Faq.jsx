@@ -23,7 +23,7 @@ const FAQS = [
   },
   {
     q: 'Arch or Ubuntu?',
-    a: 'Ubuntu decides for you and updates twice a year. Arch asks you to decide and updates whenever upstream does. If you want your system to feel like a product, take Ubuntu. If you want it to feel like yours, take Arch.',
+    a: 'Ubuntu makes decisions for you and ships on a fixed schedule. Arch asks you to decide and updates whenever upstream is ready. If you want your system to feel like a product, take Ubuntu. If you want it to feel like yours, take Arch.',
   },
   {
     q: 'Do I really need the wiki?',
