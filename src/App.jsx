@@ -18,22 +18,40 @@ import Faq from './components/sections/Faq'
 import Community from './components/sections/Community'
 import Footer from './components/sections/Footer'
 
-// Heavy sub-modules pulled only when scrolled into view.
-const LazyTerminal = LazySection({
-  id: 'terminal',
-  fallback: <div className="term reveal" aria-busy>Loading terminal…</div>,
-  loader: () => import('./components/sections/Terminal'),
-})
-const LazyPackageSearch = LazySection({
-  id: 'packages',
-  fallback: <div className="pkg-box reveal" aria-busy>Loading package search…</div>,
-  loader: () => import('./components/sections/PackageSearch'),
-})
-const LazyArchitectures = LazySection({
-  id: 'architectures',
-  fallback: <div className="plat reveal" aria-busy>Loading architectures…</div>,
-  loader: () => import('./components/sections/Architectures'),
-})
+/**
+ * A thin wrapper so LazySection isn't invoked at module-evaluation time.
+ * Calling it directly at the top level runs its useState before createRoot
+ * has mounted React's dispatcher — "Cannot read properties of null
+ * (reading 'useState')". Each renderFn is called inside the render tree
+ * where the dispatcher is active.
+ */
+function LazyTerminal() {
+  return (
+    <LazySection
+      id="terminal"
+      fallback={<div className="term reveal" aria-busy>Loading terminal…</div>}
+      loader={() => import('./components/sections/Terminal')}
+    />
+  )
+}
+function LazyPackageSearch() {
+  return (
+    <LazySection
+      id="packages"
+      fallback={<div className="pkg-box reveal" aria-busy>Loading package search…</div>}
+      loader={() => import('./components/sections/PackageSearch')}
+    />
+  )
+}
+function LazyArchitectures() {
+  return (
+    <LazySection
+      id="architectures"
+      fallback={<div className="plat reveal" aria-busy>Loading architectures…</div>}
+      loader={() => import('./components/sections/Architectures')}
+    />
+  )
+}
 
 /**
  * Composition only.
@@ -82,10 +100,10 @@ export default function App() {
         <ErrorBoundary><About /></ErrorBoundary>
         <ErrorBoundary><History /></ErrorBoundary>
         <ErrorBoundary><Features /></ErrorBoundary>
-        {LazyTerminal}
-        {LazyPackageSearch}
+        <LazyTerminal />
+        <LazyPackageSearch />
         <ErrorBoundary><Download /></ErrorBoundary>
-        {LazyArchitectures}
+        <LazyArchitectures />
         <ErrorBoundary><UseCases /></ErrorBoundary>
         <ErrorBoundary><Faq /></ErrorBoundary>
         <ErrorBoundary><Community /></ErrorBoundary>
